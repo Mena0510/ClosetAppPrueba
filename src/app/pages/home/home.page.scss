@@ -1,0 +1,364 @@
+// Variables de colores
+$primary-color: #e91e63;
+$primary-dark: #c2185b;
+$primary-light: #f8bbd0;
+$text-dark: #333;
+$text-light: #666;
+$text-lighter: #888;
+$background: #f8f8f8;
+$card-background: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.08);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background-color: $card-background;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px $shadow-color;
+}
+
+// Estilos generales
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: $background;
+  color: $text-dark;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+// Header
+ion-header {
+  &.ion-no-border {
+    box-shadow: none;
+    border: none;
+  }
+
+  ion-toolbar {
+    --background: #{$card-background};
+    --color: #{$text-dark};
+    padding: 8px 16px;
+    min-height: 60px;
+    @include flex-center;
+    
+    ion-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: left;
+      padding-left: 0;
+    }
+    
+    ion-buttons {
+      margin: 0;
+      
+      ion-button {
+        --padding-start: 8px;
+        --padding-end: 8px;
+        
+        ion-icon {
+          font-size: 1.4rem;
+          color: $text-dark;
+        }
+      }
+    }
+  }
+}
+
+// Contenido principal
+ion-content {
+  &.ion-padding {
+    --padding-start: 20px;
+    --padding-end: 20px;
+    --padding-top: 16px;
+    --padding-bottom: 80px;
+  }
+}
+
+// Tarjeta de bienvenida
+.welcome-card {
+  text-align: center;
+  margin: 16px 0 32px;
+  @include card-style;
+  padding: 28px 20px;
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    background-color: rgba($primary-color, 0.08);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: $text-dark;
+    margin-bottom: 8px;
+    position: relative;
+    z-index: 1;
+  }
+  
+  .dress-icon {
+    font-size: 2rem;
+    display: inline-block;
+    animation: float 3s ease-in-out infinite;
+  }
+  
+  p {
+    font-size: 1.05rem;
+    color: $text-light;
+    margin: 12px 0 28px;
+    line-height: 1.5;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// Botón principal
+.main-cta-button {
+  --background: #{$primary-color};
+  --background-activated: #{$primary-dark};
+  --background-hover: #{lighten($primary-color, 5%)};
+  --color: #ffffff;
+  --border-radius: 14px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  font-weight: 600;
+  font-size: 1.05rem;
+  letter-spacing: 0.25px;
+  text-transform: none;
+  margin: 0 auto;
+  max-width: 280px;
+  position: relative;
+  z-index: 1;
+  box-shadow: 0 4px 12px rgba($primary-color, 0.3);
+  transition: transform 0.2s, box-shadow 0.2s;
+  
+  &:active {
+    transform: scale(0.97);
+    box-shadow: 0 2px 8px rgba($primary-color, 0.25);
+  }
+}
+
+// Estadísticas
+.stats-grid {
+  margin-bottom: 36px;
+  
+  ion-row {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  
+  ion-col {
+    padding: 8px;
+    
+    .stat-item {
+      text-align: center;
+      @include card-style;
+      padding: 20px 12px;
+      height: 100%;
+      transition: transform 0.2s;
+      
+      &:active {
+        transform: scale(0.97);
+      }
+      
+      ion-icon {
+        font-size: 28px;
+        margin-bottom: 8px;
+        
+        &[name="sparkles-outline"] { 
+          color: $primary-color; 
+        }
+        
+        &[name="trending-up-outline"] { 
+          color: #4caf50; 
+        }
+        
+        &[name="time-outline"] { 
+          color: #ff9800; 
+        }
+      }
+      
+      h2 {
+        font-size: 2rem;
+        font-weight: 800;
+        margin: 4px 0;
+        color: $text-dark;
+        letter-spacing: -0.5px;
+      }
+      
+      p {
+        margin: 0;
+        font-size: 0.85rem;
+        color: $text-lighter;
+        font-weight: 500;
+      }
+    }
+  }
+}
+
+// Encabezado de sección
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  h3 {
+    margin: 0;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $text-dark;
+  }
+  
+  a {
+    font-size: 0.95rem;
+    color: $primary-color;
+    text-decoration: none;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    
+    &::after {
+      content: '→';
+      margin-left: 4px;
+      transition: transform 0.2s;
+    }
+    
+    &:active::after {
+      transform: translateX(3px);
+    }
+  }
+}
+
+// Outfits recientes
+.recent-outfits-container {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 4px 20px;
+  scrollbar-width: none; /* Firefox */
+  
+  &::-webkit-scrollbar {
+    display: none; /* Chrome, Safari */
+  }
+  
+  .outfit-placeholder {
+    flex: 0 0 150px;
+    height: 200px;
+    background: linear-gradient(45deg, #eeeeee 0%, #e0e0e0 100%);
+    border-radius: 16px;
+    position: relative;
+    overflow: hidden;
+    
+    &::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: linear-gradient(45deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0.1) 100%);
+    }
+  }
+}
+
+// Botón de cámara FAB
+ion-fab {
+  margin-bottom: calc(20px + env(safe-area-inset-bottom));
+  margin-right: 16px;
+  
+  .camera-fab {
+    --background: #{$primary-color};
+    --background-activated: #{$primary-dark};
+    --background-hover: #{lighten($primary-color, 5%)};
+    --color: #ffffff;
+    --box-shadow: 0 4px 16px rgba($primary-color, 0.4);
+    transition: transform 0.2s;
+    
+    &:active {
+      transform: scale(0.9);
+    }
+    
+    ion-icon {
+      color: white;
+    }
+  }
+}
+
+// Animaciones
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+  100% { transform: translateY(0px); }
+}
+
+// Mejoras para modo oscuro
+@media (prefers-color-scheme: dark) {
+  body {
+    background-color: #121212;
+    color: #f0f0f0;
+  }
+  
+  ion-header {
+    ion-toolbar {
+      --background: #1e1e1e;
+      --color: #f0f0f0;
+      
+      ion-icon {
+        color: #f0f0f0;
+      }
+    }
+  }
+  
+  .welcome-card {
+    background: linear-gradient(135deg, #1e1e1e 0%, #252525 100%);
+    
+    h1 {
+      color: #f0f0f0;
+    }
+    
+    p {
+      color: #cccccc;
+    }
+  }
+  
+  .stat-item {
+    background: #1e1e1e;
+    
+    h2 {
+      color: #f0f0f0;
+    }
+    
+    p {
+      color: #aaaaaa;
+    }
+  }
+  
+  .section-header {
+    h3 {
+      color: #f0f0f0;
+    }
+  }
+  
+  .outfit-placeholder {
+    background: linear-gradient(45deg, #2a2a2a 0%, #333333 100%);
+  }
+}

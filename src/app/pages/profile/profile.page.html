@@ -1,0 +1,167 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Karli / profile</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding profile-content">
+
+  <!-- Header del perfil -->
+  <div class="profile-header">
+    <div class="avatar-container">
+      <div class="profile-avatar">
+        <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTIwIDEyMCI+PGNpcmNsZSBjeD0iNjAiIGN5PSI2MCIgcj0iNjAiIGZpbGw9IiNmMGYwZjAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSI0MCIgZmlsbD0iIzk5OSI+SzwvdGV4dD48L3N2Zz4=" alt="Karli User">
+      </div>
+      <ion-fab-button class="edit-avatar-button" size="small">
+        <ion-icon name="camera-outline"></ion-icon>
+      </ion-fab-button>
+    </div>
+    
+    <div class="profile-info">
+      <h1 class="profile-name">Karli User</h1>
+      <p class="profile-bio">Fashion enthusiast</p>
+    </div>
+    
+    <ion-button fill="outline" class="edit-profile-button">
+      <ion-icon slot="start" name="create-outline"></ion-icon>
+      Editar perfil
+    </ion-button>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-section">
+    <h2 class="section-title">Estadísticas</h2>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon-container">
+          <ion-icon name="shirt-outline" class="stat-icon"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">124</span>
+          <span class="stat-label">Total de prendas</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon-container">
+          <ion-icon name="color-palette-outline" class="stat-icon"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">18</span>
+          <span class="stat-label">Outfits creados</span>
+        </div>
+      </div>
+      
+      <div class="stat-card">
+        <div class="stat-icon-container">
+          <ion-icon name="heart-outline" class="stat-icon"></ion-icon>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">32</span>
+          <span class="stat-label">Prendas favoritas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prendas favoritas -->
+  <div class="favorites-section">
+    <div class="section-header">
+      <h2 class="section-title">Prendas favoritas</h2>
+      <ion-button fill="clear" size="small">
+        Ver todas
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="favorites-scroll">
+      <div class="favorite-item">
+        <div class="favorite-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwIDEyMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNlMGUwZTAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OSI+SmVhbnMgQXp1bDwvdGV4dD48L3N2Zz4=" alt="Jeans Azul">
+        </div>
+        <div class="favorite-details">
+          <span class="favorite-name">Jeans Azul</span>
+          <div class="favorite-rating">
+            <ion-icon name="star"></ion-icon>
+            <span>4.8</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="favorite-item">
+        <div class="favorite-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwIDEyMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiNmNWM2Y2YiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OSI+Q2FtaXNhIFJvc2E8L3RleHQ+PC9zdmc+" alt="Camisa Rosa">
+        </div>
+        <div class="favorite-details">
+          <span class="favorite-name">Camisa Rosa</span>
+          <div class="favorite-rating">
+            <ion-icon name="star"></ion-icon>
+            <span>4.5</span>
+          </div>
+        </div>
+      </div>
+      
+      <div class="favorite-item">
+        <div class="favorite-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEyMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTAwIDEyMCI+PHJlY3Qgd2lkdGg9IjEwMCIgaGVpZ2h0PSIxMjAiIGZpbGw9IiMwMDAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiI+VmVzdGlkbyBOZWdybzwvdGV4dD48L3N2Zz4=" alt="Vestido Negro">
+        </div>
+        <div class="favorite-details">
+          <span class="favorite-name">Vestido Negro</span>
+          <div class="favorite-rating">
+            <ion-icon name="star"></ion-icon>
+            <span>5.0</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Outfits recientes -->
+  <div class="outfits-section">
+    <div class="section-header">
+      <h2 class="section-title">Outfits recientes</h2>
+      <ion-button fill="clear" size="small">
+        Ver todos
+        <ion-icon slot="end" name="arrow-forward"></ion-icon>
+      </ion-button>
+    </div>
+    
+    <div class="outfits-grid">
+      <div class="outfit-card">
+        <div class="outfit-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTUwIDE4MCI+PHJlY3Qgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiNlMGUwZTAiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iIzk5OSI+T3V0Zml0IENhc3VhbDwvdGV4dD48L3N2Zz4=" alt="Outfit Casual">
+          <div class="outfit-overlay">
+            <ion-button fill="clear" size="small" class="outfit-like-btn">
+              <ion-icon name="heart"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <div class="outfit-info">
+          <span class="outfit-name">Look Casual</span>
+          <span class="outfit-date">Hace 2 días</span>
+        </div>
+      </div>
+      
+      <div class="outfit-card">
+        <div class="outfit-image">
+          <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTUwIiBoZWlnaHQ9IjE4MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB2aWV3Qm94PSIwIDAgMTUwIDE4MCI+PHJlY3Qgd2lkdGg9IjE1MCIgaGVpZ2h0PSIxODAiIGZpbGw9IiMzMzMiLz48dGV4dCB4PSI1MCUiIHk9IjUwJSIgZHk9Ii4zNWVtIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0ic2Fucy1zZXJpZiIgZm9udC1zaXplPSIxMiIgZmlsbD0iI2ZmZiI+T3V0Zml0IEZvcm1hbDwvdGV4dD48L3N2Zz4=" alt="Outfit Formal">
+          <div class="outfit-overlay">
+            <ion-button fill="clear" size="small" class="outfit-like-btn">
+              <ion-icon name="heart-outline"></ion-icon>
+            </ion-button>
+          </div>
+        </div>
+        <div class="outfit-info">
+          <span class="outfit-name">Look Formal</span>
+          <span class="outfit-date">Hace 5 días</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</ion-content>

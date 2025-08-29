@@ -1,0 +1,295 @@
+// Variables de colores
+$primary-color: #e91e63;
+$primary-dark: #c2185b;
+$text-dark: #333;
+$text-light: #666;
+$background: #f8f8f8;
+$card-background: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.08);
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background-color: $card-background;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px $shadow-color;
+}
+
+// Header
+ion-header {
+  &.ion-no-border {
+    box-shadow: none;
+    border: none;
+  }
+
+  ion-toolbar {
+    --background: #{$card-background};
+    --color: #{$text-dark};
+    padding: 8px 0;
+    
+    &:first-child {
+      min-height: 60px;
+      @include flex-center;
+      
+      ion-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-align: left;
+        padding-left: 0;
+      }
+      
+      ion-buttons {
+        margin: 0;
+        
+        ion-button {
+          --padding-start: 8px;
+          --padding-end: 8px;
+          
+          ion-icon {
+            font-size: 1.4rem;
+            color: $text-dark;
+          }
+        }
+      }
+    }
+    
+    &.search-toolbar {
+      --min-height: 70px;
+      
+      .custom-searchbar {
+        --background: #f0f0f0;
+        --border-radius: 12px;
+        --box-shadow: none;
+        --color: #{$text-dark};
+        --placeholder-color: #{$text-light};
+        --placeholder-opacity: 1;
+        padding: 0 16px;
+        
+        &.searchbar-has-value {
+          --background: #e8f4f8;
+        }
+      }
+    }
+  }
+}
+
+// Contenido principal
+.closet-content {
+  --background: #{$background};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  color: $text-dark;
+}
+
+// Encabezado de sección
+.header-section {
+  margin-bottom: 20px;
+  
+  h2 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: $text-dark;
+    margin: 0 0 4px 0;
+  }
+  
+  p {
+    font-size: 1rem;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+// Botón de filtros
+.filter-button {
+  --background: #{$card-background};
+  --color: #{$primary-color};
+  --border-radius: 12px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-bottom: 24px;
+  font-weight: 600;
+  text-transform: none;
+  
+  ion-icon {
+    font-size: 1.1rem;
+    margin-right: 8px;
+  }
+  
+  .filter-badge {
+    margin-left: 8px;
+    font-weight: 600;
+  }
+}
+
+// Sección de categorías
+.categories-section {
+  margin-bottom: 24px;
+  
+  h3 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: $text-dark;
+    margin: 0 0 16px 0;
+  }
+}
+
+.categories-grid {
+  padding: 0;
+  
+  .category-col {
+    padding: 8px;
+  }
+}
+
+// Tarjetas de categoría
+.category-card {
+  height: 140px;
+  background: var(--card-background);
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 4px 12px $shadow-color;
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+  
+  &:active {
+    transform: scale(0.97);
+  }
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    width: 70px;
+    height: 70px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    z-index: 0;
+  }
+  
+  .category-icon {
+    align-self: flex-start;
+    
+    ion-icon {
+      font-size: 2rem;
+      color: var(--icon-color);
+      background: rgba(255, 255, 255, 0.7);
+      padding: 8px;
+      border-radius: 12px;
+      z-index: 1;
+      position: relative;
+    }
+  }
+  
+  .category-info {
+    z-index: 1;
+    position: relative;
+    
+    h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: $text-dark;
+      margin: 0 0 4px 0;
+      line-height: 1.2;
+    }
+    
+    p {
+      font-size: 0.85rem;
+      color: $text-light;
+      margin: 0;
+      font-weight: 500;
+    }
+  }
+}
+
+// Mejoras para modo oscuro
+@media (prefers-color-scheme: dark) {
+  :host {
+    ion-header {
+      ion-toolbar {
+        --background: #1e1e1e;
+        --color: #f0f0f0;
+        
+        &:first-child {
+          ion-icon {
+            color: #f0f0f0;
+          }
+        }
+        
+        &.search-toolbar {
+          .custom-searchbar {
+            --background: #2a2a2a;
+            --color: #f0f0f0;
+            --placeholder-color: #aaaaaa;
+            
+            &.searchbar-has-value {
+              --background: #2d3a44;
+            }
+          }
+        }
+      }
+    }
+    
+    .closet-content {
+      --background: #121212;
+      color: #f0f0f0;
+    }
+    
+    .header-section {
+      h2 {
+        color: #f0f0f0;
+      }
+      
+      p {
+        color: #aaaaaa;
+      }
+    }
+    
+    .filter-button {
+      --background: #1e1e1e;
+      --color: #f48fb1;
+    }
+    
+    .categories-section {
+      h3 {
+        color: #f0f0f0;
+      }
+    }
+    
+    .category-card {
+      background: #1e1e1e;
+      
+      .category-info {
+        h3 {
+          color: #f0f0f0;
+        }
+        
+        p {
+          color: #aaaaaa;
+        }
+      }
+      
+      &::after {
+        background-color: rgba(255, 255, 255, 0.1);
+      }
+      
+      .category-icon {
+        ion-icon {
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+    }
+  }
+}

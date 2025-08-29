@@ -1,0 +1,365 @@
+// Variables de colores
+$primary-color: #e91e63;
+$primary-dark: #c2185b;
+$primary-light: #f8bbd0;
+$text-dark: #333;
+$text-light: #666;
+$text-lighter: #888;
+$background: #f8f8f8;
+$card-background: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$success-color: #4caf50;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background-color: $card-background;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px $shadow-color;
+}
+
+// Header
+ion-header {
+  &.ion-no-border {
+    box-shadow: none;
+    border: none;
+  }
+
+  ion-toolbar {
+    --background: #{$card-background};
+    --color: #{$text-dark};
+    padding: 8px 0;
+    
+    ion-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+    
+    .save-button {
+      --background: #{$primary-color};
+      --background-activated: #{$primary-dark};
+      --color: #ffffff;
+      --border-radius: 8px;
+      --padding-start: 12px;
+      --padding-end: 12px;
+      font-weight: 600;
+      margin-right: 8px;
+      
+      &:disabled {
+        --background: #cccccc;
+        --color: #888888;
+        opacity: 0.7;
+      }
+      
+      ion-icon {
+        font-size: 1.2rem;
+        margin-right: 4px;
+      }
+    }
+    
+    ion-back-button {
+      --color: #{$text-dark};
+    }
+  }
+}
+
+// Contenido principal
+ion-content {
+  --background: #{$background};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 80px;
+  color: $text-dark;
+}
+
+// Área de subida de imagen
+.image-upload-area {
+  @include card-style;
+  @include flex-center;
+  flex-direction: column;
+  height: 200px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition: transform 0.2s;
+  
+  &:active {
+    transform: scale(0.98);
+  }
+  
+  .image-preview {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .change-image-button {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(0, 0, 0, 0.7);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      @include flex-center;
+      
+      ion-icon {
+        color: white;
+        font-size: 1.2rem;
+      }
+    }
+  }
+  
+  .upload-icon {
+    font-size: 3rem;
+    color: $text-lighter;
+    margin-bottom: 12px;
+  }
+  
+  p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin: 0 0 4px 0;
+  }
+  
+  .upload-hint {
+    font-size: 0.85rem;
+    color: $text-light;
+    text-align: center;
+    max-width: 80%;
+  }
+}
+
+// Tarjetas de formulario
+.form-card {
+  @include card-style;
+  margin-bottom: 20px;
+  
+  &.primary-card {
+    border-left: 4px solid $primary-color;
+  }
+  
+  .card-header {
+    padding: 16px 16px 8px;
+    
+    .card-icon {
+      font-size: 1.2rem;
+      color: $primary-color;
+      margin-right: 8px;
+    }
+    
+    ion-card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: $text-dark;
+      display: flex;
+      align-items: center;
+    }
+  }
+  
+  ion-card-content {
+    padding: 8px 16px 16px;
+  }
+}
+
+// Items del formulario
+.form-item {
+  --padding-start: 0;
+  --inner-padding-end: 0;
+  --min-height: 70px;
+  
+  .input-icon {
+    font-size: 1.2rem;
+    color: $text-lighter;
+    margin-right: 12px;
+  }
+  
+  .input-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: $text-dark;
+    margin-bottom: 8px;
+  }
+  
+  .custom-input, .custom-select {
+    --padding-start: 0;
+    --padding-end: 0;
+    --placeholder-color: #{$text-lighter};
+    --placeholder-opacity: 1;
+    font-size: 1rem;
+    color: $text-dark;
+  }
+}
+
+// Selectores de color
+.color-swatches {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+  margin-bottom: 12px;
+  
+  .color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    @include flex-center;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    border: 2px solid transparent;
+    
+    &:active {
+      transform: scale(0.9);
+    }
+    
+    &.selected {
+      border: 2px solid $primary-color;
+      transform: scale(1.1);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      
+      .check-icon {
+        color: white;
+        font-size: 1.4rem;
+        filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.4));
+      }
+    }
+  }
+}
+
+.selected-color-note {
+  font-size: 0.9rem;
+  color: $text-light;
+  font-style: italic;
+}
+
+// Chips de temporada
+.season-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  
+  ion-chip {
+    --background: #f0f0f0;
+    --color: #{$text-dark};
+    transition: all 0.2s;
+    
+    &.selected {
+      --background: #{$primary-color};
+      --color: #ffffff;
+    }
+    
+    .chip-icon {
+      font-size: 1rem;
+      margin-right: 4px;
+    }
+  }
+}
+
+// Botón de cámara FAB
+ion-fab {
+  margin-bottom: calc(20px + env(safe-area-inset-bottom));
+  margin-right: 16px;
+  
+  .camera-fab {
+    --background: #{$primary-color};
+    --background-activated: #{$primary-dark};
+    --background-hover: #{lighten($primary-color, 5%)};
+    --color: #ffffff;
+    --box-shadow: 0 4px 16px rgba($primary-color, 0.4);
+    transition: transform 0.2s;
+    
+    &:active {
+      transform: scale(0.9);
+    }
+    
+    ion-icon {
+      color: white;
+    }
+  }
+}
+
+// Mejoras para modo oscuro
+@media (prefers-color-scheme: dark) {
+  :host {
+    ion-header {
+      ion-toolbar {
+        --background: #1e1e1e;
+        --color: #f0f0f0;
+        
+        ion-back-button {
+          --color: #f0f0f0;
+        }
+      }
+    }
+    
+    ion-content {
+      --background: #121212;
+      color: #f0f0f0;
+    }
+    
+    .image-upload-area {
+      background: #1e1e1e;
+      
+      p {
+        color: #f0f0f0;
+      }
+      
+      .upload-hint {
+        color: #aaaaaa;
+      }
+      
+      .upload-icon {
+        color: #aaaaaa;
+      }
+    }
+    
+    .form-card {
+      background: #1e1e1e;
+      
+      .card-header {
+        ion-card-title {
+          color: #f0f0f0;
+        }
+      }
+    }
+    
+    .form-item {
+      .input-label {
+        color: #f0f0f0;
+      }
+      
+      .custom-input, .custom-select {
+        --color: #f0f0f0;
+        --placeholder-color: #aaaaaa;
+      }
+    }
+    
+    .season-chips {
+      ion-chip {
+        --background: #2a2a2a;
+        --color: #f0f0f0;
+        
+        &.selected {
+          --background: #{$primary-color};
+          --color: #ffffff;
+        }
+      }
+    }
+    
+    .selected-color-note {
+      color: #aaaaaa;
+    }
+  }
+}

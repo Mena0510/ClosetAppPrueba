@@ -1,0 +1,470 @@
+// Variables de colores
+$primary-color: #e91e63;
+$primary-dark: #c2185b;
+$primary-light: #f8bbd0;
+$text-dark: #333;
+$text-light: #666;
+$text-lighter: #888;
+$background: #f8f8f8;
+$card-background: #ffffff;
+$shadow-color: rgba(0, 0, 0, 0.08);
+$success-color: #4caf50;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin card-style {
+  background-color: $card-background;
+  border-radius: 16px;
+  box-shadow: 0 4px 12px $shadow-color;
+}
+
+// Header
+ion-header {
+  &.ion-no-border {
+    box-shadow: none;
+    border: none;
+  }
+
+  ion-toolbar {
+    --background: #{$card-background};
+    --color: #{$text-dark};
+    padding: 8px 0;
+    min-height: 60px;
+    @include flex-center;
+    
+    ion-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: left;
+      padding-left: 0;
+    }
+    
+    ion-buttons {
+      margin: 0;
+      
+      ion-button {
+        --padding-start: 8px;
+        --padding-end: 8px;
+        
+        ion-icon {
+          font-size: 1.4rem;
+          color: $text-dark;
+        }
+      }
+    }
+  }
+}
+
+// Contenido principal
+.profile-content {
+  --background: #{$background};
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+  color: $text-dark;
+}
+
+// Header del perfil
+.profile-header {
+  @include flex-center;
+  flex-direction: column;
+  margin-bottom: 32px;
+  text-align: center;
+}
+
+.avatar-container {
+  position: relative;
+  margin-bottom: 16px;
+  
+  .profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 4px solid $card-background;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .edit-avatar-button {
+    --background: #{$primary-color};
+    --color: #ffffff;
+    --box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    bottom: 0;
+    right: 0;
+  }
+}
+
+.profile-info {
+  margin-bottom: 16px;
+  
+  .profile-name {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: $text-dark;
+    margin: 0 0 8px 0;
+  }
+  
+  .profile-bio {
+    font-size: 1rem;
+    color: $text-light;
+    margin: 0;
+  }
+}
+
+.edit-profile-button {
+  --border-color: #{$primary-color};
+  --color: #{$primary-color};
+  --border-radius: 12px;
+  --padding-start: 20px;
+  --padding-end: 20px;
+  font-weight: 600;
+  
+  ion-icon {
+    font-size: 1.1rem;
+    margin-right: 8px;
+  }
+}
+
+// Títulos de sección
+.section-title {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 16px 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  
+  .section-title {
+    margin: 0;
+  }
+  
+  ion-button {
+    --color: #{$primary-color};
+    font-weight: 600;
+    
+    ion-icon {
+      font-size: 1.1rem;
+    }
+  }
+}
+
+// Sección de estadísticas
+.stats-section {
+  margin-bottom: 32px;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  @include card-style;
+  @include flex-center;
+  padding: 16px 12px;
+  text-align: center;
+  
+  .stat-icon-container {
+    @include flex-center;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: rgba($primary-color, 0.1);
+    margin-right: 12px;
+    
+    .stat-icon {
+      font-size: 1.5rem;
+      color: $primary-color;
+    }
+  }
+  
+  .stat-info {
+    display: flex;
+    flex-direction: column;
+    
+    .stat-number {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: $text-dark;
+      line-height: 1.2;
+    }
+    
+    .stat-label {
+      font-size: 0.85rem;
+      color: $text-light;
+      font-weight: 500;
+    }
+  }
+}
+
+// Sección de favoritos
+.favorites-section {
+  margin-bottom: 32px;
+}
+
+.favorites-scroll {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  padding: 4px 4px 16px;
+  scrollbar-width: none;
+  
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.favorite-item {
+  flex: 0 0 120px;
+  
+  .favorite-image {
+    width: 120px;
+    height: 144px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+  
+  .favorite-details {
+    .favorite-name {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $text-dark;
+      margin-bottom: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    
+    .favorite-rating {
+      @include flex-center;
+      justify-content: flex-start;
+      font-size: 0.85rem;
+      color: $text-light;
+      
+      ion-icon {
+        color: #ffc107;
+        font-size: 0.9rem;
+        margin-right: 4px;
+      }
+    }
+  }
+}
+
+// Sección de outfits
+.outfits-section {
+  margin-bottom: 32px;
+}
+
+.outfits-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.outfit-card {
+  .outfit-image {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    
+    .outfit-overlay {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      
+      .outfit-like-btn {
+        --color: #ffffff;
+        --background: rgba(0, 0, 0, 0.4);
+        --border-radius: 50%;
+        --padding-start: 0;
+        --padding-end: 0;
+        width: 32px;
+        height: 32px;
+        
+        ion-icon {
+          font-size: 1.1rem;
+        }
+      }
+    }
+  }
+  
+  .outfit-info {
+    .outfit-name {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: $text-dark;
+      margin-bottom: 4px;
+    }
+    
+    .outfit-date {
+      font-size: 0.85rem;
+      color: $text-light;
+    }
+  }
+}
+
+// Mejoras para modo oscuro
+@media (prefers-color-scheme: dark) {
+  :host {
+    ion-header {
+      ion-toolbar {
+        --background: #1e1e1e;
+        --color: #f0f0f0;
+        
+        ion-icon {
+          color: #f0f0f0;
+        }
+      }
+    }
+    
+    .profile-content {
+      --background: #121212;
+      color: #f0f0f0;
+    }
+    
+    .profile-info {
+      .profile-name {
+        color: #f0f0f0;
+      }
+      
+      .profile-bio {
+        color: #aaaaaa;
+      }
+    }
+    
+    .profile-avatar {
+      border-color: #2a2a2a;
+    }
+    
+    .section-title {
+      color: #f0f0f0;
+    }
+    
+    .stat-card {
+      background: #1e1e1e;
+      
+      .stat-number {
+        color: #f0f0f0;
+      }
+      
+      .stat-label {
+        color: #aaaaaa;
+      }
+      
+      .stat-icon-container {
+        background: rgba(244, 143, 177, 0.2);
+        
+        .stat-icon {
+          color: #f48fb1;
+        }
+      }
+    }
+    
+    .favorite-item {
+      .favorite-details {
+        .favorite-name {
+          color: #f0f0f0;
+        }
+      }
+    }
+    
+    .outfit-card {
+      .outfit-info {
+        .outfit-name {
+          color: #f0f0f0;
+        }
+      }
+    }
+  }
+}
+
+// Media queries para responsive
+@media (min-width: 480px) {
+  .stats-grid {
+    gap: 16px;
+  }
+  
+  .favorites-scroll {
+    gap: 20px;
+  }
+  
+  .outfits-grid {
+    gap: 20px;
+  }
+}
+
+@media (min-width: 768px) {
+  .profile-header {
+    flex-direction: row;
+    text-align: left;
+    
+    .avatar-container {
+      margin-right: 24px;
+      margin-bottom: 0;
+    }
+    
+    .profile-info {
+      flex: 1;
+      margin-bottom: 0;
+      margin-right: 24px;
+    }
+  }
+  
+  .stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .favorites-scroll {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    overflow-x: visible;
+  }
+  
+  .favorite-item {
+    flex: 1;
+    
+    .favorite-image {
+      width: 100%;
+    }
+  }
+}

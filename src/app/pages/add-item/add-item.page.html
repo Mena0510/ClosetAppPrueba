@@ -1,0 +1,144 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/wardrobe" text="" icon="arrow-back"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Añadir Prenda</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="submitForm()" [disabled]="!addItemForm.valid || !addItemForm.dirty" class="save-button">
+        <ion-icon slot="start" name="checkmark-outline"></ion-icon>
+        Guardar
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="image-upload-area" (click)="openImageOptions()">
+    <div class="image-preview" *ngIf="selectedImage; else placeholder">
+      <img [src]="selectedImage" alt="Prenda preview">
+      <div class="change-image-button">
+        <ion-icon name="camera-reverse-outline"></ion-icon>
+      </div>
+    </div>
+    <ng-template #placeholder>
+      <ion-icon name="camera-outline" class="upload-icon"></ion-icon>
+      <p>Añade una foto</p>
+      <span class="upload-hint">Toca para seleccionar o tomar una foto</span>
+    </ng-template>
+  </div>
+
+  <form [formGroup]="addItemForm" (ngSubmit)="submitForm()">
+
+    <ion-card class="form-card primary-card">
+      <ion-item lines="none" class="form-item">
+        <ion-icon slot="start" name="pricetag-outline" class="input-icon"></ion-icon>
+        <ion-label position="stacked" class="input-label">Nombre de la prenda</ion-label>
+        <ion-input formControlName="name" type="text" placeholder="Ej: Camisa de lino blanco" class="custom-input"></ion-input>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-icon slot="start" name="grid-outline" class="input-icon"></ion-icon>
+        <ion-label position="stacked" class="input-label">Categoría</ion-label>
+        <ion-select formControlName="category" placeholder="Selecciona la categoría" interface="action-sheet" class="custom-select">
+          <ion-select-option value="blusas">Blusas & Camisas</ion-select-option>
+          <ion-select-option value="pantalones">Pantalones & Faldas</ion-select-option>
+          <ion-select-option value="vestidos">Vestidos</ion-select-option>
+          <ion-select-option value="zapatos">Zapatos</ion-select-option>
+          <ion-select-option value="accesorios">Accesorios</ion-select-option>
+          <ion-select-option value="abrigos">Abrigos & Chaquetas</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-icon slot="start" name="resize-outline" class="input-icon"></ion-icon>
+        <ion-label position="stacked" class="input-label">Talla</ion-label>
+        <ion-select formControlName="size" placeholder="Selecciona talla" interface="action-sheet" class="custom-select">
+          <ion-select-option value="XS">XS</ion-select-option>
+          <ion-select-option value="S">S</ion-select-option>
+          <ion-select-option value="M">M</ion-select-option>
+          <ion-select-option value="L">L</ion-select-option>
+          <ion-select-option value="XL">XL</ion-select-option>
+          <ion-select-option value="36">36</ion-select-option>
+          <ion-select-option value="38">38</ion-select-option>
+          <ion-select-option value="40">40</ion-select-option>
+          <ion-select-option value="42">42</ion-select-option>
+        </ion-select>
+      </ion-item>
+
+      <ion-item lines="none" class="form-item">
+        <ion-icon slot="start" name="business-outline" class="input-icon"></ion-icon>
+        <ion-label position="stacked" class="input-label">Marca</ion-label>
+        <ion-input formControlName="brand" type="text" placeholder="Ej: Zara, H&M, Mango" class="custom-input"></ion-input>
+      </ion-item>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header class="card-header">
+        <ion-icon name="color-palette-outline" class="card-icon"></ion-icon>
+        <ion-card-title>Color Principal</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="color-swatches">
+          <div *ngFor="let color of availableColors" 
+               class="color-swatch" 
+               [style.background-color]="color.hex"
+               [class.selected]="addItemForm.get('color')?.value === color.name"
+               (click)="selectColor(color.name)"
+               [title]="color.name">
+            <ion-icon *ngIf="addItemForm.get('color')?.value === color.name" name="checkmark-circle" class="check-icon"></ion-icon>
+          </div>
+        </div>
+        <ion-note *ngIf="addItemForm.get('color')?.value" class="selected-color-note">
+          Color seleccionado: {{addItemForm.get('color')?.value}}
+        </ion-note>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card">
+      <ion-card-header class="card-header">
+        <ion-icon name="calendar-outline" class="card-icon"></ion-icon>
+        <ion-card-title>Temporada</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="season-chips">
+          <ion-chip *ngFor="let season of availableSeasons"
+                   [class.selected]="addItemForm.get('season')?.value === season"
+                   (click)="selectSeason(season)">
+            <ion-icon [name]="getSeasonIcon(season)" class="chip-icon"></ion-icon>
+            <ion-label>{{ season }}</ion-label>
+          </ion-chip>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card class="form-card" *ngIf="addItemForm.get('category')?.value === 'zapatos'">
+      <ion-card-header class="card-header">
+        <ion-icon name="walk-outline" class="card-icon"></ion-icon>
+        <ion-card-title>Tipo de calzado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-segment formControlName="shoeType" value="casual">
+          <ion-segment-button value="casual">
+            <ion-label>Casual</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="formal">
+            <ion-label>Formal</ion-label>
+          </ion-segment-button>
+          <ion-segment-button value="deporte">
+            <ion-label>Deporte</ion-label>
+          </ion-segment-button>
+        </ion-segment>
+      </ion-card-content>
+    </ion-card>
+
+  </form>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="camera-fab" (click)="takePicture()">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

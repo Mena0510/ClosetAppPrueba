@@ -1,0 +1,107 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Closet</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar class="search-toolbar">
+    <ion-searchbar 
+      animated="true" 
+      placeholder="Buscar en tu closet..." 
+      class="custom-searchbar"
+      mode="ios">
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding closet-content">
+
+  <div class="header-section">
+    <h2>Mi Closet</h2>
+    <p>124 prendas en total</p>
+  </div>
+
+  <ion-button expand="block" shape="round" class="filter-button">
+    <ion-icon slot="start" name="funnel-outline"></ion-icon>
+    Filtros
+    <ion-badge color="primary" class="filter-badge">3</ion-badge>
+  </ion-button>
+
+  <div class="categories-section">
+    <h3>Categorías</h3>
+    <ion-grid class="categories-grid">
+      <ion-row>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #fce4ec; --icon-color: #e91e63;">
+            <div class="category-icon">
+              <ion-icon name="shirt-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Blusas & Camisas</h3>
+              <p>45 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #ede7f6; --icon-color: #673ab7;">
+            <div class="category-icon">
+              <ion-icon name="flash-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Pantalones & Faldas</h3>
+              <p>32 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #fce4ec; --icon-color: #e91e63;">
+            <div class="category-icon">
+              <ion-icon name="sparkles-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Vestidos</h3>
+              <p>18 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #fff3e0; --icon-color: #ff9800;">
+            <div class="category-icon">
+              <ion-icon name="footsteps-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Zapatos</h3>
+              <p>28 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #e8f5e9; --icon-color: #4caf50;">
+            <div class="category-icon">
+              <ion-icon name="watch-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Accesorios</h3>
+              <p>67 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+        <ion-col size="6" class="category-col">
+          <div class="category-card" style="--card-background: #e3f2fd; --icon-color: #2196f3;">
+            <div class="category-icon">
+              <ion-icon name="layers-outline"></ion-icon>
+            </div>
+            <div class="category-info">
+              <h3>Abrigos</h3>
+              <p>15 prendas</p>
+            </div>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+</ion-content>

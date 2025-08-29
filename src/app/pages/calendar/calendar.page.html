@@ -1,0 +1,103 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar>
+    <ion-title>Karli / outfits</ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="funnel-outline"></ion-icon>
+      </ion-button>
+      <ion-button>
+        <ion-icon slot="icon-only" name="notifications-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <div class="calendar-header-section">
+    <div class="header-text">
+      <h1>Calendario de Outfits</h1>
+      <p>Planifica y revisa tus looks diarios</p>
+    </div>
+    <ion-button class="new-outfit-button" routerLink="/tabs/add-item">
+      <ion-icon slot="start" name="add"></ion-icon>
+      Nuevo outfit
+    </ion-button>
+  </div>
+
+  <div class="calendar-container">
+    <ion-datetime
+      presentation="date"
+      [showDefaultButtons]="true"
+      [showClearButton]="true"
+      class="main-calendar"
+      [value]="currentDate" 
+      (ionChange)="onDateChange($event)"
+      locale="es-ES"
+    ></ion-datetime>
+  </div>
+
+  <div class="stats-section">
+    <h2 class="section-title">Estadísticas del mes</h2>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-circle">
+          <span class="stat-value">2</span>
+        </div>
+        <span class="stat-label">Outfits usados</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-circle rating">
+          <span class="stat-value">4.5</span>
+        </div>
+        <span class="stat-label">Rating promedio</span>
+      </div>
+      <div class="stat-item">
+        <div class="stat-circle">
+          <span class="stat-value">6</span>
+        </div>
+        <span class="stat-label">Prendas diferentes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="trends-section">
+    <h2 class="section-title">Tendencias</h2>
+    <div class="trends-list">
+      <div class="trend-item">
+        <div class="trend-icon">
+          <ion-icon name="shirt-outline"></ion-icon>
+        </div>
+        <div class="trend-info">
+          <span class="trend-label">Prenda favorita</span>
+          <span class="trend-value">Jeans Azul</span>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon">
+          <ion-icon name="color-palette-outline"></ion-icon>
+        </div>
+        <div class="trend-info">
+          <span class="trend-label">Color más usado</span>
+          <span class="trend-value">Azul</span>
+        </div>
+      </div>
+      <div class="trend-item">
+        <div class="trend-icon">
+          <ion-icon name="calendar-outline"></ion-icon>
+        </div>
+        <div class="trend-info">
+          <span class="trend-label">Ocasión principal</span>
+          <span class="trend-value">Casual</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button class="camera-fab" routerLink="/tabs/add-item">
+      <ion-icon name="camera"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>
